@@ -16,6 +16,11 @@ conf:
     trustee_domain_admin_name: magnum_domain_admin
   quotas:
     max_clusters_per_project: 20
+  capi_helm:
+    # CIDRs always added to the API load balancer allow list when the
+    # api_master_lb_allowed_cidrs label is set on a cluster. Use it for
+    # the addresses the management cluster reaches the API server from.
+    extra_api_allowed_cidrs: []
 
 vault:
   role: k8s

@@ -107,6 +107,9 @@ helm_chart_repo=
 helm_chart_name=oci://registry.rc.nectar.org.au/nectarmagnum/openstack-cluster
 csi_cinder_default_volume_type=standard
 csi_cinder_reclaim_policy=Delete
+{{- if .Values.conf.capi_helm.extra_api_allowed_cidrs }}
+extra_api_allowed_cidrs={{ join "," .Values.conf.capi_helm.extra_api_allowed_cidrs }}
+{{- end }}
 
 
 {{- end }}
